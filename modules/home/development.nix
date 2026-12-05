@@ -43,6 +43,7 @@ _:
           })
           freelens-bin
           kubectl
+          kubeseal
           dbeaver-bin
         ];
 

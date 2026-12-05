@@ -50,6 +50,11 @@ _: {
       environment.etc.crypttab.text = ''
         games UUID=87e22774-22d3-4760-a3eb-b3139c5236c3 /etc/secrets/games.key nofail
       '';
+      # Hide the LUKS container from udisks/Dolphin; only the unlocked ext4
+      # (/mnt/games) should show up as a place.
+      services.udev.extraRules = ''
+        SUBSYSTEM=="block", ENV{ID_FS_UUID}=="87e22774-22d3-4760-a3eb-b3139c5236c3", ENV{UDISKS_IGNORE}="1"
+      '';
 
       fileSystems = {
         "/" = {

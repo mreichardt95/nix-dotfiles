@@ -30,8 +30,8 @@ _:
         # APT 3.28.103 (Mar 2026) worked on Electron 40; Electron 41+ regressed
         # the overlay's X11 input passthrough so the override-redirect overlay
         # keeps eating clicks (must alt-tab to reset). Confirmed still broken on
-        # 43, so this is not a 41-only bug. Pinned to the last-known-good 40,
-        # which is EOL/insecure -> permittedInsecurePackages in nixos/common.nix.
+        # 43, so this is not a 41-only bug. Pinned to the last-known-good 40.
+        # Unstable removed electron_40 (Dec 2026), so take it from nixpkgs-stable.
         #
         # Render the overlay on X11 (XWayland): the overlay-window native module
         # needs an X11 window, and --ozone-platform placed *before* the app path
@@ -61,7 +61,7 @@ _:
             hash = "sha256-h/hTWuuvFvHX+lvFSWc8rAd5Eeylp3eZBDzWkWu7zGM=";
           };
           postFixup = ''
-            makeWrapper ${lib.getExe electron_40} $out/bin/awakened-poe-trade \
+            makeWrapper ${lib.getExe stable.electron_40} $out/bin/awakened-poe-trade \
               --add-flags "--ozone-platform=x11" \
               --add-flags $out/share/awakened-poe-trade/resources/app.asar \
               --prefix LD_LIBRARY_PATH : "${

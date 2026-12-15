@@ -7,7 +7,7 @@ _:
       lib,
       ...
     }:
-    lib.mkIf (!pkgs.stdenv.isDarwin) {
+    lib.mkIf (!pkgs.stdenv.hostPlatform.isDarwin) {
       home.packages = with pkgs; [
         # discord
         kdePackages.dolphin

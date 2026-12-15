@@ -31,7 +31,7 @@ _:
           go
           cargo
         ]
-        ++ lib.optionals (!pkgs.stdenv.isDarwin) [
+        ++ lib.optionals (!pkgs.stdenv.hostPlatform.isDarwin) [
           (pkgs.writeShellApplication {
             name = "ns";
             runtimeInputs = with pkgs; [

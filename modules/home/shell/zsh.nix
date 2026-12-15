@@ -42,7 +42,7 @@ _:
           vim = "nvim";
         }
         // (
-          if pkgs.stdenv.isDarwin then
+          if pkgs.stdenv.hostPlatform.isDarwin then
             # rom (nh >= 4.5) disables its live build graph when TMUX is set.
             { nr = "env -u TMUX nh darwin switch ~/Projects/scs-nix-dotfiles"; }
           else

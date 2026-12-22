@@ -36,11 +36,14 @@ _: {
         # i2c_piix4 refuses to bind ("ACPI: OSL: Resource conflict"). lax lets it
         # bind; piix4 then instantiates the DDR5 SPD hubs for spd5118.
         kernelParams = [ "acpi_enforce_resources=lax" ];
+        # Super I/O (fan/pump RPM, PWM, board temps): Gigabyte boards use newer
+        # ITE chips the in-tree it87 doesn't know; use the frankcrawford fork.
         kernelModules = [
           "kvm-amd"
           "spd5118"
+          "it87"
         ];
-        extraModulePackages = [ ];
+        extraModulePackages = [ config.boot.kernelPackages.it87 ];
       };
 
       # Data drive is unlocked in stage 2 (after / is up) with a keyfile that

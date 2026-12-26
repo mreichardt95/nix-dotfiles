@@ -145,7 +145,8 @@ _:
           marker="$compat/msfs-run-tweaks"
           if [ "$(cat "$marker" 2>/dev/null)" != "${prefixTweaks}" ]; then
             echo "msfs-run: importing prefix tweaks" >&2
-            cp "${prefixTweaks}" "$compat/msfs-run-tweaks.reg"
+            # install, not cp: the store file is read-only, so a cp'd copy could not be overwritten.
+            install -m 644 "${prefixTweaks}" "$compat/msfs-run-tweaks.reg"
             winreg="Z:''${compat//\//\\}\\msfs-run-tweaks.reg"
             run_in_prefix "$HOME" regedit /S "$winreg"
             echo "${prefixTweaks}" >"$marker"

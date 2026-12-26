@@ -11,6 +11,7 @@ _:
         }))
         davinci-resolve
         makemkv
+        plezy
       ];
     };
 }
